@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiny's Automotive | Auto Repair in Salem, MO</title>
+  <meta name="description" content="Tiny's Automotive — a friendly, family-run auto repair shop at 1805 S Main St, Salem, MO. Diagnostics, check-engine lights, repairs, tire plugs, and oil changes. Rated 4.6★. Call (573) 729-3880. Mon–Fri 8 AM–5 PM." />
+  <style>
+    :root {
+      --charcoal: #18181b;
+      --slate: #27272a;
+      --slate-light: #3f3f46;
+      --orange: #ea580c;
+      --orange-dark: #c2410c;
+      --orange-soft: #ffedd5;
+      --gold: #f59e0b;
+      --bg: #fafaf9;
+      --card: #ffffff;
+      --text: #27272a;
+      --muted: #52525b;
+      --border: #e4e4e7;
+      --green: #15803d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .demo-bar {
+      background: var(--orange);
+      color: #fff;
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 0.45rem 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    header {
+      background: var(--charcoal);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 3px solid var(--orange);
+    }
+
+    .nav-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #fff;
+      text-decoration: none;
+    }
+    .brand span { color: var(--orange); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #d4d4d8;
+      text-decoration: none;
+      font-size: 0.93rem;
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: #fff; }
+
+    .btn {
+      display: inline-block;
+      background: var(--orange);
+      color: #fff !important;
+      padding: 0.68rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.15s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+    .btn:hover { background: var(--orange-dark); transform: translateY(-1px); }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid rgba(255,255,255,0.35);
+      color: #fff !important;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+    .btn-dark {
+      background: var(--charcoal);
+      color: #fff !important;
+    }
+    .btn-dark:hover { background: var(--slate); }
+
+    .hero {
+      background:
+        linear-gradient(135deg, rgba(24,24,27,0.96) 0%, rgba(39,39,42,0.94) 60%, rgba(63,63,70,0.92) 100%),
+        repeating-linear-gradient(45deg, #18181b 0 12px, #27272a 12px 24px);
+      color: #fff;
+      padding: 3.75rem 1.25rem 3.5rem;
+      border-bottom: 4px solid var(--orange);
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(234, 88, 12, 0.2);
+      color: #fed7aa;
+      border: 1px solid rgba(234, 88, 12, 0.5);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.12;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+    .hero h1 em { font-style: normal; color: var(--orange); }
+
+    .hero p {
+      color: #d4d4d8;
+      font-size: 1.07rem;
+      margin-bottom: 1.5rem;
+      max-width: 560px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .info-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+
+    .info-card h3 {
+      font-size: 1rem;
+      color: #fdba74;
+      margin-bottom: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.94rem;
+      gap: 1rem;
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-row span:first-child { color: #a1a1aa; }
+    .info-row strong { color: #fff; text-align: right; }
+
+    .trust-strip {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem;
+    }
+    .trust-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      text-align: center;
+    }
+    .trust-item strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--charcoal);
+      font-weight: 800;
+    }
+    .trust-item strong.accent { color: var(--orange); }
+    .trust-item span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3.25rem 1.25rem;
+    }
+
+    .section-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--charcoal);
+      margin-bottom: 0.4rem;
+    }
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 56px;
+      height: 4px;
+      background: var(--orange);
+      border-radius: 2px;
+      margin-top: 0.45rem;
+    }
+    .section-sub {
+      color: var(--muted);
+      margin: 0.75rem 0 1.85rem;
+      max-width: 680px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 6px rgba(24, 24, 27, 0.05);
+    }
+    .svc-card { border-top: 4px solid var(--orange); }
+    .svc-card .icon { font-size: 1.6rem; display: block; margin-bottom: 0.4rem; }
+
+    .card h3 {
+      font-size: 1.1rem;
+      color: var(--charcoal);
+      margin-bottom: 0.45rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .why-box {
+      background: var(--charcoal);
+      color: #fff;
+      border-radius: 16px;
+      padding: 2.25rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    .why-box h2 {
+      font-size: 1.7rem;
+      margin-bottom: 0.5rem;
+    }
+    .why-box p { color: #d4d4d8; margin-bottom: 1.25rem; }
+
+    .perk-list {
+      list-style: none;
+      display: grid;
+      gap: 0.75rem;
+    }
+    .perk-list li {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      font-size: 0.94rem;
+    }
+    .perk-list strong { color: #fdba74; }
+
+    .photo-slot {
+      background: linear-gradient(135deg, #f4f4f5 0%, #e4e4e7 100%);
+      border: 2px dashed #a1a1aa;
+      border-radius: 12px;
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.25rem;
+      color: #3f3f46;
+    }
+    .photo-slot .icon { font-size: 1.75rem; margin-bottom: 0.45rem; }
+    .photo-slot strong {
+      font-size: 1rem;
+      color: var(--charcoal);
+      margin-bottom: 0.25rem;
+    }
+    .photo-slot span { font-size: 0.84rem; color: var(--muted); }
+
+    .quote-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--orange);
+      border-radius: 12px;
+      padding: 1.4rem;
+    }
+    .stars { color: var(--gold); font-size: 1.05rem; margin-bottom: 0.5rem; }
+    .quote-card p { font-style: italic; color: var(--text); margin-bottom: 0.65rem; }
+    .quote-card small { color: var(--muted); font-weight: 600; }
+
+    .form-wrap {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      box-shadow: 0 4px 12px rgba(24, 24, 27, 0.06);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+    .field { margin-bottom: 0.9rem; }
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 0.3rem;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid #d4d4d8;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fafaf9;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--orange);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15);
+    }
+
+    .form-confirm {
+      display: none;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      color: #14532d;
+      border-radius: 10px;
+      padding: 1.1rem;
+      margin-top: 1rem;
+      font-size: 0.93rem;
+    }
+
+    .faq-list { display: grid; gap: 0.75rem; }
+    details.faq-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+    }
+    details.faq-item summary {
+      font-weight: 700;
+      color: var(--charcoal);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      color: var(--orange);
+      font-weight: 800;
+    }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p {
+      margin-top: 0.65rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .map-frame {
+      width: 100%;
+      min-height: 290px;
+      border: 0;
+      border-radius: 12px;
+      margin-top: 1rem;
+    }
+
+    .detail-item { margin-bottom: 0.85rem; font-size: 0.97rem; }
+    .detail-item strong { display: block; color: var(--charcoal); }
+    .detail-item a { color: var(--orange-dark); font-weight: 700; text-decoration: none; }
+
+    footer {
+      background: var(--charcoal);
+      color: #a1a1aa;
+      text-align: center;
+      padding: 2rem 1.25rem;
+      font-size: 0.88rem;
+      border-top: 4px solid var(--orange);
+    }
+    footer a { color: #fdba74; text-decoration: none; }
+
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--charcoal);
+      border-top: 1px solid rgba(255,255,255,0.14);
+      padding: 0.65rem 0.9rem;
+      z-index: 60;
+      gap: 0.65rem;
+    }
+    .mobile-bar a {
+      flex: 1;
+      text-align: center;
+      padding: 0.7rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+    }
+
+    @media (max-width: 820px) {
+      body { padding-bottom: 70px; }
+      .hero-inner, .grid-3, .grid-2, .why-box, .form-row {
+        grid-template-columns: 1fr;
+      }
+      .trust-inner { grid-template-columns: repeat(2, 1fr); }
+      .mobile-bar { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    LOCAL WEBSITE DEMO PREVIEW — Built for Tiny's Automotive (Salem, MO)
+  </div>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#top" class="brand">Tiny's <span>Automotive</span></a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#photos">Shop Photos</a>
+        <a href="#request">Request Service</a>
+        <a href="#faq">FAQ</a>
+        <a href="tel:5737293880" class="btn">Call (573) 729-3880</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div>
+        <div class="badge">★ 4.6 Rated · Family-Run Auto Repair · Salem, Missouri</div>
+        <h1>Friendly, Honest Auto Repair <em>Right Here on South Main.</em></h1>
+        <p>
+          Tiny's Automotive is a hometown Salem shop known for friendly, professional service,
+          fair prices, and mechanics who <strong>explain what's going on and show you</strong>.
+          Check-engine light on or a repair the dealer couldn't fix? Give us a call.
+        </p>
+        <div class="hero-cta">
+          <a href="tel:5737293880" class="btn">Call (573) 729-3880</a>
+          <a href="#request" class="btn btn-outline">Request Service / Callback</a>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>Shop Info at a Glance</h3>
+        <div class="info-row">
+          <span>Address</span>
+          <strong>1805 S Main St<br />Salem, MO 65560</strong>
+        </div>
+        <div class="info-row">
+          <span>Phone</span>
+          <strong><a href="tel:5737293880" style="color:#fff;text-decoration:none;">(573) 729-3880</a></strong>
+        </div>
+        <div class="info-row">
+          <span>Hours</span>
+          <strong>Mon – Fri: 8 AM – 5 PM<br />Sat – Sun: Closed</strong>
+        </div>
+        <div class="info-row">
+          <span>Appointments</span>
+          <strong>Recommended — call ahead</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust-strip">
+    <div class="trust-inner">
+      <div class="trust-item">
+        <strong class="accent">4.6 ★</strong>
+        <span>Rated Across 56+ Customer Reviews</span>
+      </div>
+      <div class="trust-item">
+        <strong>Family</strong>
+        <span>Local Family Business in Salem</span>
+      </div>
+      <div class="trust-item">
+        <strong>Fair Prices</strong>
+        <span>Customers Praise Affordable Work</span>
+      </div>
+      <div class="trust-item">
+        <strong>S Main St</strong>
+        <span>1805 S Main St, Salem, MO</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="services">
+    <h2 class="section-title">What We Do</h2>
+    <p class="section-sub">Quality auto repair and maintenance with clear explanations and competitive prices. Don't see what you need? Call (573) 729-3880 and ask.</p>
+
+    <div class="grid-3">
+      <div class="card svc-card">
+        <span class="icon">🔍</span>
+        <h3>Diagnostics &amp; Check-Engine Lights</h3>
+        <p>Check-engine light keeps coming on? Customers say our mechanics track down the real cause — including problems other shops and the dealership couldn't fix.</p>
+      </div>
+      <div class="card svc-card">
+        <span class="icon">🔧</span>
+        <h3>General Auto Repair</h3>
+        <p>From last-minute repairs to bigger jobs, Tiny's handles the mechanical work that keeps Salem drivers on the road, done quickly and priced fairly.</p>
+      </div>
+      <div class="card svc-card">
+        <span class="icon">⛽</span>
+        <h3>Fuel System Repairs</h3>
+        <p>Fuel pump quit on you — even out at Montauk? Customers have counted on Tiny's for fast fuel-system repairs at a great price.</p>
+      </div>
+      <div class="card svc-card">
+        <span class="icon">🛞</span>
+        <h3>Tire Plugs &amp; Tire Help</h3>
+        <p>Picked up a nail? Stop by for a tire plug — even when the shop is busy, customers say the crew is accommodating and polite.</p>
+      </div>
+      <div class="card svc-card">
+        <span class="icon">🛢️</span>
+        <h3>Oil Changes &amp; Maintenance</h3>
+        <p>Routine oil changes and upkeep to keep your car or truck running right, with a team that explains what it finds along the way.</p>
+      </div>
+      <div class="card svc-card">
+        <span class="icon">🛠️</span>
+        <h3>Repair &amp; Fabrication</h3>
+        <p>Registered locally as Tiny's Repair Service &amp; Fabrication. Have a repair or fab project in mind? Call and talk it over with the shop.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="why" style="padding-top: 0;">
+    <div class="why-box">
+      <div>
+        <h2>Why Salem Drivers Choose Tiny's</h2>
+        <p>Review after review says the same things: friendly people, honest explanations, and prices that surprise customers in a good way.</p>
+        <a href="#request" class="btn">Request Service or a Callback</a>
+      </div>
+      <ul class="perk-list">
+        <li><strong>Explains &amp; Shows You:</strong> Customers say the team explains everything going on and shows you what's happening with your vehicle.</li>
+        <li><strong>Fixes the Tough Ones:</strong> Reviewers credit Tiny's with solving check-engine problems and a repair the dealership couldn't.</li>
+        <li><strong>Affordable:</strong> Customers regularly mention great prices and affordability.</li>
+        <li><strong>Accommodating:</strong> Friendly and helpful, even for walk-in tire plugs when the shop is busy.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="reviews" style="padding-top: 0;">
+    <h2 class="section-title">What Customers Say</h2>
+    <p class="section-sub">Tiny's Automotive is rated about 4.6 stars from 56+ customer reviews. Here are real comments from recent customers.</p>
+
+    <div class="grid-3">
+      <div class="quote-card">
+        <div class="stars">★★★★★</div>
+        <p>"They are accommodating and knowledgeable mechanic service. They figured out what was causing the check engine to keep coming on. They also fixed a problem the dealership couldn't."</p>
+        <small>— Customer Review, April 2026</small>
+      </div>
+      <div class="quote-card">
+        <div class="stars">★★★★★</div>
+        <p>"Very very friendly, professional and awesome family business. Very affordable. And explains everything going on and shows you what's going on."</p>
+        <small>— Customer Review, January 2026</small>
+      </div>
+      <div class="quote-card">
+        <div class="stars">★★★★★</div>
+        <p>"Very friendly and accommodating! We stopped in to get a tire plugged. They were busy but still helped us out and Very polite about it."</p>
+        <small>— Customer Review, November 2024</small>
+      </div>
+      <div class="quote-card">
+        <div class="stars">★★★★★</div>
+        <p>"They are awesome on price and time. Fuel pump went out while I was at Montauk state park."</p>
+        <small>— Customer Review, August 2024</small>
+      </div>
+      <div class="quote-card">
+        <div class="stars">★★★★★</div>
+        <p>"Got my car in last minute for a lifesaving repair. Extremely friendly, professional, and well priced"</p>
+        <small>— Customer Review, July 2024</small>
+      </div>
+      <div class="quote-card">
+        <div class="stars">★★★★★</div>
+        <p>"Great service and was so very friendly and professional"</p>
+        <small>— Customer Review, May 2026</small>
+      </div>
+    </div>
+  </section>
+
+  <section id="photos" style="padding-top: 0;">
+    <h2 class="section-title">Shop &amp; Team Photos</h2>
+    <p class="section-sub">Ready for your real shop and crew photos before launch, so Salem drivers recognize your South Main storefront right away.</p>
+    <div class="grid-3">
+      <div class="photo-slot">
+        <div class="icon">🏪</div>
+        <strong>Storefront &amp; Sign</strong>
+        <span>Your real 1805 S Main St shop photo goes here</span>
+      </div>
+      <div class="photo-slot">
+        <div class="icon">👨‍🔧</div>
+        <strong>Meet the Team</strong>
+        <span>Photo of the Tiny's crew goes here</span>
+      </div>
+      <div class="photo-slot">
+        <div class="icon">🚗</div>
+        <strong>Inside the Service Bays</strong>
+        <span>Photo of the bays or a finished repair goes here</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="request" style="padding-top: 0;">
+    <h2 class="section-title">Request Service or a Quick Callback</h2>
+    <p class="section-sub">Need a repair, a diagnosis, or a price? Send your info anytime — even after hours — and the shop can call you right back.</p>
+
+    <div class="grid-2">
+      <div class="form-wrap">
+        <form id="serviceForm" novalidate>
+          <div class="form-row">
+            <div class="field" style="margin-bottom:0;">
+              <label for="custName">Your Name *</label>
+              <input id="custName" name="name" type="text" placeholder="e.g. Mike Johnson" required autocomplete="name" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="custPhone">Phone Number *</label>
+              <input id="custPhone" name="phone" type="tel" placeholder="(573) 555-0199" required autocomplete="tel" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field" style="margin-bottom:0;">
+              <label for="custVehicle">Vehicle (Year / Make / Model)</label>
+              <input id="custVehicle" name="vehicle" type="text" placeholder="e.g. 2015 Chevy Silverado" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="custService">Service Needed</label>
+              <select id="custService" name="service">
+                <option>Diagnostics / Check-Engine Light</option>
+                <option>General Auto Repair</option>
+                <option>Fuel System / Fuel Pump</option>
+                <option>Tire Plug / Tire Help</option>
+                <option>Oil Change &amp; Maintenance</option>
+                <option>Repair &amp; Fabrication</option>
+                <option>Other / Ask a Question</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="custNotes">Preferred Day or Notes</label>
+            <textarea id="custNotes" name="notes" rows="3" placeholder="Tell us what's going on or when you'd like to bring it in..."></textarea>
+          </div>
+
+          <button type="submit" class="btn" style="width: 100%; padding: 0.85rem;">Send Service Request</button>
+
+          <div id="formConfirm" class="form-confirm" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Visit or Call the Shop</h3>
+        <div class="detail-item">
+          <strong>Address</strong>
+          1805 S Main St, Salem, MO 65560
+        </div>
+        <div class="detail-item">
+          <strong>Phone</strong>
+          <a href="tel:5737293880">(573) 729-3880</a>
+        </div>
+        <div class="detail-item">
+          <strong>Hours</strong>
+          Mon – Fri: 8:00 AM – 5:00 PM · Sat – Sun: Closed
+        </div>
+        <a href="https://maps.google.com/?q=Tiny%27s+Automotive+1805+S+Main+St+Salem+MO+65560" target="_blank" rel="noopener" class="btn btn-dark" style="margin-top:0.25rem;">Open in Google Maps</a>
+
+        <iframe
+          class="map-frame"
+          title="Tiny's Automotive Map — 1805 S Main St, Salem, MO 65560"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Tiny%27s+Automotive+1805+S+Main+St+Salem+MO+65560&output=embed">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top: 0;">
+    <h2 class="section-title">Common Questions</h2>
+    <p class="section-sub">Quick answers for Salem drivers before you stop in.</p>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>What are your hours?</summary>
+        <p>Tiny's Automotive is open Monday through Friday, 8:00 AM to 5:00 PM, and closed on Saturday and Sunday. We're at 1805 S Main St in Salem.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Do I need an appointment?</summary>
+        <p>Appointments are recommended, so it's best to call ahead at (573) 729-3880. You can also send a request with the form above and ask the shop to call you back.</p>
+      </details>
+      <details class="faq-item">
+        <summary>My check-engine light keeps coming on. Can you figure it out?</summary>
+        <p>Yes — customers have credited Tiny's with finding what kept their check-engine light coming on, and with fixing a problem the dealership couldn't. Call us and describe what your vehicle is doing.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can you plug a tire?</summary>
+        <p>Yes. Customers have stopped in for tire plugs, and even when the shop was busy the crew helped them out. Call (573) 729-3880 to check before you head over.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Tiny's Automotive · 1805 S Main St, Salem, MO 65560 · <a href="tel:5737293880">(573) 729-3880</a> · Mon–Fri 8 AM–5 PM
+    <br /><small>Demo preview website — not the official Tiny's Automotive site.</small>
+  </footer>
+
+  <div class="mobile-bar">
+    <a href="tel:5737293880" style="background: var(--orange); color: #fff;">Call Now</a>
+    <a href="#request" style="background: #fff; color: var(--charcoal);">Request Service</a>
+  </div>
+
+  <script>
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+
+    document.getElementById("serviceForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const vehicle = document.getElementById("custVehicle").value.trim() || "your vehicle";
+      const service = document.getElementById("custService").value;
+      const notes = document.getElementById("custNotes").value.trim();
+      const box = document.getElementById("formConfirm");
+
+      if (!name || !phone) {
+        box.innerHTML = "<strong>Almost there!</strong> Please enter your name and phone number so the shop can call you back.";
+        box.style.display = "block";
+        (name ? document.getElementById("custPhone") : document.getElementById("custName")).focus();
+        return;
+      }
+
+      box.innerHTML =
+        "<strong>Preview Request Ready!</strong><br />" +
+        "Thanks, " + esc(name) + " — your request for <strong>" + esc(service) + "</strong> (" + esc(vehicle) + ")" +
+        " is formatted for a callback at <strong>" + esc(phone) + "</strong>." +
+        (notes ? "<br />Notes: " + esc(notes) : "") +
+        "<br /><br /><small><em>Demo preview note: When this site goes live for Tiny's Automotive, submitting this form sends an instant email or text straight to the shop. Need help now? Call <a href=\"tel:5737293880\">(573) 729-3880</a>.</em></small>";
+      box.style.display = "block";
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  </script>
+</body>
+</html>
